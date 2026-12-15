@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zawad Monsur portfolio</title>
+<meta name="description" content="K. M. Zawad Monsur, full-stack software engineer in Dhaka: .NET, React, Angular, Laravel, Oracle and SAP integration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ebe7e1,#16130f);--panel:light-dark(#f7f5f1,#201b16);--ink:light-dark(#15120f,#f0ebe4);
+--mute:light-dark(#625b52,#a99f94);--hair:light-dark(#d3cdc4,#3a332c);--brick:light-dark(#c03a1f,#ef6446)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
+p{margin:0}
+
+.page{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px)}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding-block:clamp(28px,5vh,56px);display:flex;flex-direction:column}
+.photo{width:min(100%,clamp(160px,25vh,280px));aspect-ratio:720/827;height:auto;object-fit:cover;display:block;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--brick)}
+h1{font-size:clamp(34px,4vw,46px);font-weight:800;margin-top:clamp(18px,3vh,32px)}
+.role{font-size:20px;font-weight:500;margin-top:8px}
+.tag{color:var(--mute);margin-top:12px;max-width:34ch}
+nav{margin-top:clamp(16px,3vh,36px);display:grid;gap:2px}
+nav a{display:flex;align-items:center;gap:14px;min-height:40px;color:var(--mute);font-weight:500;font-size:15px}
+nav a::before{content:"";height:2px;width:28px;background:currentColor;transition:width .2s cubic-bezier(.25,1,.5,1)}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a:hover::before,nav a.on::before{width:64px;background:var(--brick)}
+.social{margin-top:auto;padding-top:20px;display:flex;gap:6px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;font-size:14px!important;border:1px solid var(--hair);background:var(--panel);font-weight:500;font-size:15px;transition:transform .12s cubic-bezier(.2,0,0,1),box-shadow .12s}
+.social a:hover{border-color:var(--ink);color:var(--brick)}
+.social svg{width:18px;height:18px;fill:currentColor}
+
+main{padding-block:56px 32px}
+section{padding-bottom:96px;scroll-margin-top:24px}
+h2{font-size:15px;font-weight:700;color:var(--brick);margin-bottom:24px}
+.about p{font-size:19px;color:var(--mute);max-width:60ch}
+.about p+p{margin-top:18px}
+.about b{color:var(--ink);font-weight:500}
+.in{color:var(--ink);font-weight:500;border-bottom:1px solid var(--brick)}.in:hover{color:var(--brick)}
+
+.item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px;margin-inline:-22px;border:2px solid transparent;transition:background .15s,border-color .15s}
+.item:hover{background:var(--panel);border-color:var(--ink)}
+.list:hover .item:not(:hover){opacity:.5}
+.item{transition:background .15s,border-color .15s,opacity .15s}
+.item time{font-size:14px;color:var(--mute);padding-top:3px;font-variant-numeric:tabular-nums}
+.item h3{font-size:18px;font-weight:700}
+.item h3 span{color:var(--mute);font-weight:500}
+a.item:hover h3{color:var(--brick)}
+.item p{color:var(--mute);font-size:16px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:13px;font-weight:500;padding:3px 10px;background:var(--panel);border:1px solid var(--hair)}
+.item:hover .chips span{background:var(--bg)}
+.more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;font-weight:700;border-bottom:2px solid var(--brick)}
+.more:hover{color:var(--brick)}
+
+.cc{border-top:2px solid var(--ink);border-bottom:1px solid var(--hair);padding:24px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.cc b{font-size:clamp(56px,7vw,84px);line-height:.9;font-weight:800;letter-spacing:-.04em;color:var(--brick)}
+.cc p{color:var(--mute)}
+
+footer{color:var(--mute);font-size:14px;padding-bottom:40px}
+
+@media(max-width:900px){
+ .page{grid-template-columns:minmax(0,1fr);gap:0}
+ aside{position:static;height:auto;padding-block:40px 8px}
+ .photo{width:min(64%,240px)}
+ nav{display:none}
+ .social{margin-top:24px}
+ main{padding-top:48px}
+ section{padding-bottom:72px}
+}
+@media(max-width:560px){
+ .item{grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;margin-inline:0}
+ .item:hover{background:none;border-color:transparent}
+ .cc{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="page">
+ <aside>
+  <img class="photo" src="photo.jpg" width="720" height="827" alt="Portrait of K. M. Zawad Monsur">
+  <h1>K. M. Zawad Monsur</h1>
+  <p class="role">Full-stack software engineer</p>
+  <p class="tag">I rebuild the systems companies run on, and ship my own products on the side.</p>
+  <nav aria-label="Sections">
+   <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#claude">Claude Code</a>
+  </nav>
+  <div class="social">
+   <a href="https://github.com/zawad-monsur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+   <a href="https://www.linkedin.com/in/zawadmonsur/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.5 2 3.5 4.6V19Z"/></svg>LinkedIn</a>
+   <a href="resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 13h8v1.6H8V13Zm0 3.4h8V18H8v-1.6Z"/></svg>Résumé</a>
+   <a href="mailto:zawadmonsur1@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7v1.8l8 5.2 8-5.2V7l-8 5.2Z"/></svg>Email</a>
+  </div>
+ </aside>
+
+ <main>
+  <section id="about">
+   <h2>About</h2>
+   <p>Hi, I'm Zawad. I'm a software engineer in Dhaka, and for 3+ years I've built <b>enterprise systems end to end</b>: .NET and Oracle on the back, React and Angular on the front, and integrations into <b>SAP S/4HANA</b>.</p>
+   <p>At ACME Laboratories I replace legacy WebForms and PHP apps with modern ones while the business keeps running. On my own I built <a class="in" href="https://zawad-monsur.github.io/clochepos-website/">ClochePOS</a>, a restaurant SaaS that a restaurant in Dhaka runs today. I write most of my code with <b>Claude Code</b>.</p>
+  </section>
+
+  <section id="experience">
+   <h2>Experience</h2>
+   <div class="list">
+   <div class="item"><time>2025 – now</time><div><h3>Software Engineer <span>· ACME Laboratories</span></h3><p>Built the SAP Integration Hub, a company-wide service desk and the new HR job portal. Set up CI/CD and monitoring for five production apps.</p><div class="chips"><span>.NET 8</span><span>React</span><span>Angular 19</span><span>Oracle</span><span>SAP OData</span></div></div></div>
+   <div class="item"><time>2024</time><div><h3>Software Engineer <span>· NAAS Solutions</span></h3><p>Built Banglalink's Retailer Self-Care platform, used by retailers across the country.</p><div class="chips"><span>.NET 8</span><span>Angular</span><span>MySQL</span><span>CQRS</span></div></div></div>
+   <div class="item"><time>2023 – 24</time><div><h3>Junior Software Engineer <span>· Tech One Global</span></h3><p>Multi-step approval features for Banglalink's document approval system.</p><div class="chips"><span>ASP.NET</span><span>SQL Server</span><span>AngularJS</span></div></div></div>
+   </div>
+   <a class="more" href="resume.pdf">View full résumé ↗</a>
+  </section>
+
+  <section id="projects">
+   <h2>Projects</h2>
+   <div class="list">
+   <a class="item" href="https://zawad-monsur.github.io/clochepos-website/"><time>Live</time><div><h3>ClochePOS ↗</h3><p>Multi-tenant restaurant SaaS: POS, kitchen display, inventory and QR ordering, with a database per restaurant.</p><div class="chips"><span>Laravel 12</span><span>React 19</span><span>TypeScript</span></div></div></a>
+   <a class="item" href="https://github.com/zawad-monsur/StreamZip"><time>Open source</time><div><h3>StreamZip ↗</h3><p>Extracts a zip while it downloads, so the archive never touches your disk.</p><div class="chips"><span>Python</span><span>Windows</span></div></div></a>
+   <a class="item" href="https://github.com/zawad-monsur/admin-query-profiler-for-woocommerce"><time>Open source</time><div><h3>WooCommerce Query Profiler ↗</h3><p>Finds the plugin slowing down a shop's admin by tracing every query to its source.</p><div class="chips"><span>PHP</span><span>WordPress</span></div></div></a>
+   <a class="item" href="https://github.com/zawad-monsur/DbBackupTool"><time>Open source</time><div><h3>DbBackupTool ↗</h3><p>Scheduled backups for seven database engines, used in production.</p><div class="chips"><span>.NET 8</span><span>CLI</span></div></div></a>
+   </div>
+   <a class="more" href="https://github.com/zawad-monsur">All projects on GitHub →</a>
+  </section>
+
+  <section id="claude">
+   <h2>Claude Code</h2>
+   <div class="cc"><b>170+</b><p>commits co-written with Claude Code in my recent work. Each repo has a CLAUDE.md that sets its architecture and rules, and I review every change it makes.</p></div>
+  </section>
+
+  <footer><p>Reach me at <a class="in" href="mailto:zawadmonsur1@gmail.com">zawadmonsur1@gmail.com</a> or +880 1914 001901 (WhatsApp).</p><p style="margin-top:10px">Built with plain HTML and CSS, hosted on GitHub Pages.</p></footer>
+ </main>
+</div>
+<script>
+{
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
