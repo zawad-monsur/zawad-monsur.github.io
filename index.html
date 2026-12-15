@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Zawad Monsur portfolio</title>
 <meta name="description" content="K. M. Zawad Monsur, full-stack software engineer in Dhaka: .NET, React, Angular, Laravel, Oracle and SAP integration.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +33,13 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding-block:clamp(28p
 h1 .w{display:inline-block;overflow:hidden;vertical-align:top}
 h1 .c{display:inline-block}
 .js .rv{opacity:0}
+#theme{position:fixed;top:16px;right:max(16px,env(safe-area-inset-right,0px));z-index:6;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--hair);background:var(--panel);color:var(--ink);cursor:pointer;transition:border-color .14s,color .14s}
+#theme:hover{border-color:var(--ink);color:var(--brick)}
+#theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#theme .moon{display:none}
+:root[data-theme=dark] #theme .sun{display:none}:root[data-theme=dark] #theme .moon{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #theme .sun{display:none}:root:not([data-theme=light]) #theme .moon{display:block}}
+body,.item,.chips span,.social a,dialog#cv{transition-property:background-color,border-color,color,opacity;transition-duration:.3s}
 dialog#cv{width:min(920px,94vw);height:min(92vh,1100px);padding:0;border:2px solid var(--ink);background:var(--panel);color:var(--ink);box-shadow:10px 10px 0 var(--brick);overflow:hidden}
 dialog#cv[open]{display:flex;flex-direction:column}
 dialog#cv::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
@@ -105,6 +113,7 @@ footer{color:var(--mute);font-size:14px;padding-bottom:40px}
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
+<button id="theme" type="button" aria-label="Switch between light and dark mode"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
 <div class="page">
  <aside>
   <div class="ph"><div class="blk"></div><div class="fr"><img class="photo" src="photo.jpg" width="720" height="827" alt="Portrait of K. M. Zawad Monsur"></div></div>
@@ -161,6 +170,15 @@ footer{color:var(--mute);font-size:14px;padding-bottom:40px}
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 <script>
+{
+const tb=document.getElementById('theme'),root=document.documentElement;
+tb.addEventListener('click',()=>{
+ const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const next=dark?'light':'dark';root.dataset.theme=next;
+ try{localStorage.setItem('theme',next)}catch(e){}
+ if(window.anime&&!matchMedia('(prefers-reduced-motion: reduce)').matches)anime({targets:tb.querySelectorAll('svg'),rotate:[-90,0],scale:[.5,1],duration:600,easing:'easeOutBack'});
+});
+}
 {
 const dlg=document.getElementById('cv'),body=document.getElementById('cvbody');
 const close=()=>{if(!dlg.open)return;if(window.anime&&!matchMedia('(prefers-reduced-motion: reduce)').matches){anime({targets:dlg,opacity:[1,0],translateY:[0,16],duration:220,easing:'easeOutQuad',complete:()=>dlg.close()})}else dlg.close()};
