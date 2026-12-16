@@ -4,12 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Zawad Monsur portfolio</title>
-<meta name="description" content="K. M. Zawad Monsur, full-stack software engineer in Dhaka: .NET, React, Angular, Laravel, Oracle and SAP integration.">
+<title>K. M. Zawad Monsur – Full-stack Software Engineer</title>
+<meta name="description" content="K. M. Zawad Monsur, full-stack software engineer in Dhaka: .NET, React, Angular, Laravel, Oracle and SAP S/4HANA integration.">
+<meta name="author" content="K. M. Zawad Monsur">
+<link rel="canonical" href="https://zawad-monsur.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://zawad-monsur.github.io/">
+<meta property="og:title" content="K. M. Zawad Monsur – Full-stack Software Engineer">
+<meta property="og:description" content="Enterprise systems in .NET, React, Angular and Oracle, SAP S/4HANA integration, and my own SaaS products.">
+<meta property="og:image" content="https://zawad-monsur.github.io/photo.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="827">
+<meta property="og:image:alt" content="Portrait of K. M. Zawad Monsur">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#c03a1f">
+<meta name="theme-color" content="#c03a1f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -65,7 +77,7 @@ nav a::before{content:"";height:2px;width:28px;background:currentColor;transitio
 nav a:hover,nav a.on{color:var(--ink)}
 nav a:hover::before,nav a.on::before{width:64px;background:var(--brick)}
 .social{margin-top:auto;padding-top:20px;display:flex;gap:6px;flex-wrap:wrap}
-.social a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;font-size:14px!important;border:1px solid var(--hair);background:var(--panel);font-weight:500;font-size:15px;transition:transform .12s cubic-bezier(.2,0,0,1),box-shadow .12s}
+.social a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;font-size:14px;border:1px solid var(--hair);background:var(--panel);font-weight:500;transition:transform .12s cubic-bezier(.2,0,0,1),box-shadow .12s}
 .social a:hover{border-color:var(--ink);color:var(--brick)}
 .social svg{width:18px;height:18px;fill:currentColor}
 
@@ -77,11 +89,10 @@ h2{font-size:15px;font-weight:700;color:var(--brick);margin-bottom:24px}
 .about b{color:var(--ink);font-weight:500}
 .in{color:var(--ink);font-weight:500;border-bottom:1px solid var(--brick)}.in:hover{color:var(--brick)}
 
-.item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px;margin-inline:-22px;border:2px solid transparent;transition:background .15s,border-color .15s}
+.item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px;margin-inline:-22px;border:2px solid transparent;transition:background .15s,border-color .15s,opacity .15s}
 .item:hover{background:var(--panel);border-color:var(--ink)}
 .list:hover .item:not(:hover){opacity:.5}
-.item{transition:background .15s,border-color .15s,opacity .15s}
-.item time{font-size:14px;color:var(--mute);padding-top:3px;font-variant-numeric:tabular-nums}
+.item .when{font-size:14px;color:var(--mute);padding-top:3px;font-variant-numeric:tabular-nums}
 .item h3{font-size:18px;font-weight:700}
 .item h3 span{color:var(--mute);font-weight:500}
 a.item:hover h3{color:var(--brick)}
@@ -92,9 +103,7 @@ a.item:hover h3{color:var(--brick)}
 .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;font-weight:700;border-bottom:2px solid var(--brick)}
 .more:hover{color:var(--brick)}
 
-.cc{border-top:2px solid var(--ink);border-bottom:1px solid var(--hair);padding:24px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
-.cc b{font-size:clamp(56px,7vw,84px);line-height:.9;font-weight:800;letter-spacing:-.04em;color:var(--brick)}
-.cc p{color:var(--mute)}
+.intro{color:var(--mute);max-width:60ch;margin-bottom:12px}
 
 footer{color:var(--mute);font-size:14px;padding-bottom:40px}
 
@@ -110,7 +119,6 @@ footer{color:var(--mute);font-size:14px;padding-bottom:40px}
 @media(max-width:560px){
  .item{grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;margin-inline:0}
  .item:hover{background:none;border-color:transparent}
- .cc{grid-template-columns:minmax(0,1fr);gap:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -125,7 +133,7 @@ footer{color:var(--mute);font-size:14px;padding-bottom:40px}
   <p class="rv role">Full-stack software engineer</p>
   <p class="rv tag">I rebuild the systems companies run on, and ship my own products on the side.</p>
   <nav aria-label="Sections">
-   <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+   <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work at ACME</a><a href="#projects">Projects</a>
   </nav>
   <div class="rv social">
    <a href="https://github.com/zawad-monsur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
@@ -136,43 +144,61 @@ footer{color:var(--mute);font-size:14px;padding-bottom:40px}
  </aside>
 
  <main>
-  <section id="about">
+  <section id="about" class="about">
    <h2>About</h2>
-   <p>Hi, I'm Zawad. I'm a software engineer in Dhaka, and for 3+ years I've built <b>enterprise systems end to end</b>: .NET and Oracle on the back, React and Angular on the front, and integrations into <b>SAP S/4HANA</b>.</p>
-   <p>At ACME Laboratories I replace legacy WebForms and PHP apps with modern ones while the business keeps running. On my own I built <a class="in" href="https://clochepos.com/">ClochePOS</a>, a restaurant SaaS that a restaurant in Dhaka runs today.</p>
+   <p>Hi, I'm Zawad. I'm a software engineer in Dhaka, and for more than three years I've been building <b>enterprise systems end to end</b>: .NET and Oracle on the back end, React and Angular on the front end, and integrations into <b>SAP S/4HANA</b>.</p>
+   <p>At ACME Laboratories I replace legacy WebForms and PHP apps with modern ones while the business keeps running. On my own I built <a class="in" href="https://clochepos.com/">ClochePOS</a>, a restaurant SaaS that The Lemon Grass in Dhaka runs today.</p>
    <p>I use <b>agentic AI tools</b> across development, testing and R&amp;D to move faster, while the architecture, code review and final decisions stay with me.</p>
   </section>
 
   <section id="experience">
    <h2>Experience</h2>
    <div class="list">
-   <div class="item"><time>2025 – now</time><div><h3>Software Engineer <span>· ACME Laboratories</span></h3><p>Built the SAP Integration Hub, a company-wide service desk and the new HR job portal. Set up CI/CD and monitoring for five production apps.</p><div class="chips"><span>.NET 8</span><span>React</span><span>Angular 19</span><span>Oracle</span><span>SAP OData</span></div></div></div>
-   <div class="item"><time>2024</time><div><h3>Software Engineer <span>· NAAS Solutions</span></h3><p>Built Banglalink's Retailer Self-Care platform, used by retailers across the country.</p><div class="chips"><span>.NET 8</span><span>Angular</span><span>MySQL</span><span>CQRS</span></div></div></div>
-   <div class="item"><time>2023 – 24</time><div><h3>Junior Software Engineer <span>· Tech One Global</span></h3><p>Multi-step approval features for Banglalink's document approval system.</p><div class="chips"><span>ASP.NET</span><span>SQL Server</span><span>AngularJS</span></div></div></div>
+   <div class="item"><span class="when">Apr 2025 – now</span><div><h3>Software Engineer <span>· The ACME Laboratories Ltd.</span></h3><p>Executive, IT Division. I build the company's in-house systems and its integrations with SAP S/4HANA, and run CI/CD and monitoring for five production apps. <a class="in" href="#work">See the systems</a>.</p><div class="chips"><span>.NET 8</span><span>React 19</span><span>Angular 19</span><span>Oracle</span><span>SAP OData</span></div></div></div>
+   <div class="item"><span class="when">Apr – Dec 2024</span><div><h3>Software Engineer <span>· NAAS Solutions Ltd.</span></h3><p>Built Banglalink's Retailer Self-Care platform, which lets retailers across the country manage their own accounts. Introduced CQRS with MediatR, and structured logging with Serilog and Seq.</p><div class="chips"><span>.NET 8</span><span>Angular</span><span>MySQL</span><span>CQRS</span></div></div></div>
+   <div class="item"><span class="when">Aug 2023 – Apr 2024</span><div><h3>Junior Software Engineer <span>· Tech One Global Pvt. Ltd.</span></h3><p>Built multi-step approval features for the online document system used across Banglalink's offices.</p><div class="chips"><span>ASP.NET</span><span>Entity Framework</span><span>SQL Server</span><span>AngularJS</span></div></div></div>
+   <div class="item"><span class="when">2018 – 2023</span><div><h3>BSc in Computer Science and Engineering <span>· United International University</span></h3><p>Dhaka, Bangladesh.</p></div></div>
    </div>
    <a class="more" href="resume.pdf">View full résumé</a>
+  </section>
+
+  <section id="work">
+   <h2>Work at ACME</h2>
+   <p class="intro">In-house systems I have built or am building at ACME Laboratories. They are internal, so there are no public links.</p>
+   <div class="list">
+   <div class="item"><span class="when">In progress</span><div><h3>SAP Integration Hub</h3><p>One audited route from the company's own apps into SAP S/4HANA. It checked all 3,295 finished-goods materials, found defects in about 10%, and writes the corrections back through SAP's standard Product and BOM APIs.</p><div class="chips"><span>.NET 8</span><span>React</span><span>Oracle</span><span>SAP OData</span><span>CDS views</span></div></div></div>
+   <div class="item"><span class="when">In progress</span><div><h3>Management dashboards in SAP</h3><p>Fiori apps that run inside SAP: how much stock value is about to expire across about 246,000 batches, and one screen for goods receipts, quality inspection, production, maintenance and open purchase orders.</p><div class="chips"><span>SAPUI5</span><span>Fiori</span><span>CDS views</span><span>OData</span></div></div></div>
+   <div class="item"><span class="when">Live</span><div><h3>IT Service Desk</h3><p>Company-wide IT ticketing that replaced the old module. Every request goes to IT first, which handles it in house or passes it to a vendor, with a dashboard for each role, email alerts and reports by division. 90 REST endpoints and 7 user roles.</p><div class="chips"><span>ASP.NET Core 8</span><span>Dapper</span><span>React</span></div></div></div>
+   <div class="item"><span class="when">Live</span><div><h3>Bulletin Board System</h3><p>The new company intranet, live since November 2026, replacing the old PHP one: about 3,430 circulars moved from MySQL to Oracle, notices, a document library and an address book, with outside access for field staff.</p><div class="chips"><span>ASP.NET Core 8</span><span>React</span><span>Oracle</span></div></div></div>
+   <div class="item"><span class="when">Live</span><div><h3>HR Job Portal</h3><p>Rebuilt from WebForms. Candidates apply and submit CVs, HR tracks applicants and manpower requisitions, and new joiners complete their joining paperwork online.</p><div class="chips"><span>.NET 8</span><span>Angular 19</span><span>Oracle</span></div></div></div>
+   <div class="item"><span class="when">Live</span><div><h3>CommuteTracker</h3><p>The staff bus app: live bus location, an alert before the bus reaches your stop, driver trips and chat, on Android and iPhone, with admin pages for routes and the fleet.</p><div class="chips"><span>.NET</span><span>Flutter</span><span>PWA</span></div></div></div>
+   <div class="item"><span class="when">In progress</span><div><h3>SmartView</h3><p>The next version of the company's HR system, moving it to .NET 10 on the same Oracle database: a new sign-in and menu, a home page with each employee's attendance and leave, and a new approval workflow.</p><div class="chips"><span>.NET 10</span><span>Oracle</span></div></div></div>
+   <div class="item"><span class="when">Live</span><div><h3>Attendance and payroll reports</h3><p>Rebuilt attendance, leave and overtime pages in the current HR system. The daily attendance report went from more than 10 seconds to under one, and the night allowance report from about 36 seconds to under 2.</p><div class="chips"><span>ASP.NET WebForms</span><span>Oracle PL/SQL</span></div></div></div>
+   <div class="item"><span class="when">Live</span><div><h3>Shared server and monitoring</h3><p>One Windows Server with an isolated IIS site per app, GitHub Actions deployments, and one Grafana dashboard for the logs and uptime of five production apps.</p><div class="chips"><span>GitHub Actions</span><span>IIS</span><span>Serilog</span><span>Grafana Loki</span><span>Uptime Kuma</span></div></div></div>
+   </div>
   </section>
 
   <section id="projects">
    <h2>Projects</h2>
    <div class="list">
-   <a class="item" href="https://clochepos.com/"><time>Live</time><div><h3>ClochePOS ↗</h3><p>Multi-tenant restaurant SaaS: POS, kitchen display, inventory and QR ordering, with a database per restaurant.</p><div class="chips"><span>Laravel 12</span><span>React 19</span><span>TypeScript</span></div></div></a>
-   <a class="item" href="https://storefinch.clochepos.com/"><time>Live</time><div><h3>Storefinch ↗</h3><p>Online store builder for small sellers: a shop on its own link in minutes, in Bangla or English, priced in their own currency.</p><div class="chips"><span>Multi-tenant</span><span>Bangla · English</span><span>11 currencies</span></div></div></a>
-   <a class="item" href="https://github.com/zawad-monsur/StreamZip"><time>Open source</time><div><h3>StreamZip ↗</h3><p>Extracts a zip while it downloads, so the archive never touches your disk.</p><div class="chips"><span>Python</span><span>Windows</span></div></div></a>
-   <a class="item" href="https://github.com/zawad-monsur/admin-query-profiler-for-woocommerce"><time>Open source</time><div><h3>WooCommerce Query Profiler ↗</h3><p>Finds the plugin slowing down a shop's admin by tracing every query to its source.</p><div class="chips"><span>PHP</span><span>WordPress</span></div></div></a>
-   <a class="item" href="https://github.com/zawad-monsur/DbBackupTool"><time>Open source</time><div><h3>DbBackupTool ↗</h3><p>Scheduled backups for seven database engines, used in production.</p><div class="chips"><span>.NET 8</span><span>CLI</span></div></div></a>
+   <a class="item" href="https://clochepos.com/"><span class="when">Live</span><div><h3>ClochePOS ↗</h3><p>Multi-tenant restaurant SaaS: POS, kitchen display, inventory and QR ordering, with a database per restaurant.</p><div class="chips"><span>Laravel 12</span><span>React 19</span><span>TypeScript</span><span>MySQL</span></div></div></a>
+   <a class="item" href="https://storefinch.clochepos.com/"><span class="when">Live</span><div><h3>Storefinch ↗</h3><p>Online store builder for small sellers: a shop on its own link in minutes, in Bangla or English, priced in their own currency.</p><div class="chips"><span>Multi-tenant</span><span>Bangla · English</span><span>11 currencies</span></div></div></a>
+   <a class="item" href="https://github.com/zawad-monsur/DbBackupTool"><span class="when">Open source</span><div><h3>DbBackupTool ↗</h3><p>Scheduled backups for seven database engines with automatic retention, used for Oracle backups in production.</p><div class="chips"><span>.NET 8</span><span>CLI</span></div></div></a>
+   <a class="item" href="https://github.com/zawad-monsur/StreamZip"><span class="when">Open source</span><div><h3>StreamZip ↗</h3><p>Extracts a zip while it downloads, so the archive never touches your disk.</p><div class="chips"><span>Python</span><span>Windows</span></div></div></a>
+   <a class="item" href="https://github.com/zawad-monsur/admin-query-profiler-for-woocommerce"><span class="when">Open source</span><div><h3>WooCommerce Query Profiler ↗</h3><p>Finds the plugin slowing down a shop's admin by tracing every query to its source.</p><div class="chips"><span>PHP</span><span>WordPress</span></div></div></a>
+   <a class="item" href="https://github.com/zawad-monsur/FitForge"><span class="when">Open source</span><div><h3>FitForge ↗</h3><p>An offline-first gym and diet planner that builds a workout and meal plan around your equipment, kitchen and schedule.</p><div class="chips"><span>JavaScript</span><span>PWA</span></div></div></a>
    </div>
    <a class="more" href="https://github.com/zawad-monsur">All projects on GitHub →</a>
   </section>
 
-  <footer><p>Reach me at <a class="in" href="mailto:zawadmonsur1@gmail.com">zawadmonsur1@gmail.com</a> or +880 1914 001901 (WhatsApp).</p><p style="margin-top:10px">Built with plain HTML and CSS, hosted on GitHub Pages.</p></footer>
+  <footer><p>Reach me at <a class="in" href="mailto:zawadmonsur1@gmail.com">zawadmonsur1@gmail.com</a> or +880 1914 001901 (WhatsApp).</p><p style="margin-top:10px">Built with plain HTML, CSS and JavaScript, hosted on GitHub Pages.</p></footer>
  </main>
 </div>
 <dialog id="cv" aria-label="Résumé">
  <div class="cvbar"><b>Résumé · K. M. Zawad Monsur</b><a href="resume.pdf" download="Resume_K_M_Zawad_Monsur.pdf">Download</a><button type="button" id="cvx" aria-label="Close résumé">Close</button></div>
  <div id="cvbody"></div>
 </dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" integrity="sha512-aNMyYYxdIxIaot0Y1/PLuEu3eipGCmsEUBrUq+7aVyPGMFH8z0eTP0tkqAvv34fzN6z+201d3T8HPb1svWSKHQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 {
 const tb=document.getElementById('theme'),root=document.documentElement;
@@ -208,8 +234,8 @@ if(window.anime&&!rm){
  const A=window.anime;
  document.documentElement.classList.add('js');
  const h=document.querySelector('h1');
- h.innerHTML=h.textContent.split(' ').map(w=>'<span class="w">'+[...w].map(c=>'<span class="c">'+c+'</span>').join('')+'</span>').join(' ');
- const reveal=[...document.querySelectorAll('main h2, .about p, .item, .more, footer')];
+ h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<span class="c">'+c+'</span>').join('')+'</span>').join(' ');
+ const reveal=[...document.querySelectorAll('main h2, .about p, .intro, .item, .more, footer')];
  reveal.forEach(el=>el.classList.add('rv'));
  const navA=document.querySelectorAll('nav a');
  A.set(navA,{opacity:0,translateX:-12});
